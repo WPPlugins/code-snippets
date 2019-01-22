@@ -30,6 +30,11 @@ class Code_Snippets {
 	public $admin;
 
 	/**
+	 * @var Code_Snippets_Shortcode
+	 */
+	public $shortcode;
+
+	/**
 	 * Class constructor
 	 *
 	 * @param string $version The current plugin version
@@ -84,11 +89,6 @@ class Code_Snippets {
 
 	public function disable_snippet_execution( $execute_snippets ) {
 
-		/* Bail early if safe mode is active */
-		if ( defined( 'CODE_SNIPPETS_SAFE_MODE' ) && CODE_SNIPPETS_SAFE_MODE ) {
-			return false;
-		}
-
 		if ( isset( $_GET['snippets-safe-mode'] ) && $_GET['snippets-safe-mode'] && $this->current_user_can() ) {
 			return false;
 		}
@@ -132,7 +132,18 @@ class Code_Snippets {
 	 */
 	public function get_menu_url( $menu = '', $context = 'self' ) {
 		$slug = $this->get_menu_slug( $menu );
-		$url = 'admin.php?page=' . $slug;
+
+		if ( $this->admin->is_compact_menu() && 'network' !== $context ) {
+			$base_slug = $this->get_menu_slug();
+			$url = 'tools.php?page=' . $base_slug;
+
+			if ( $slug !== $base_slug ) {
+				$url .= '&sub=' . $slug;
+			}
+
+		} else {
+			$url = 'admin.php?page=' . $slug;
+		}
 
 		if ( 'network' === $context ) {
 			return network_admin_url( $url );

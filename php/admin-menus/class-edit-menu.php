@@ -59,10 +59,6 @@ class Code_Snippets_Edit_Menu extends Code_Snippets_Admin_Menu {
 		$contextual_help = new Code_Snippets_Contextual_Help( 'edit' );
 		$contextual_help->load();
 
-		/* Enqueue the code editor and other scripts and styles */
-		add_action( 'admin_enqueue_scripts', 'code_snippets_enqueue_codemirror' );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_tagit' ), 9 );
-
 		/* Register action hooks */
 		if ( code_snippets_get_setting( 'general', 'enable_description' ) ) {
 			add_action( 'code_snippets/admin/single', array( $this, 'render_description_editor' ), 9 );
@@ -292,8 +288,10 @@ class Code_Snippets_Edit_Menu extends Code_Snippets_Admin_Menu {
 			code_snippets()->get_menu_url( 'edit' )
 		);
 
-		if ( isset( $_POST['snippet_editor_cursor'] ) ) {
-			$redirect_uri = add_query_arg( 'cursor', $_POST['snippet_editor_cursor'], $redirect_uri );
+		if ( isset( $_POST['snippet_editor_cursor_line'], $_POST['snippet_editor_cursor_ch'] ) &&
+			is_numeric( $_POST['snippet_editor_cursor_line'] ) && is_numeric( $_POST['snippet_editor_cursor_ch'] ) ) {
+			$redirect_uri = add_query_arg( 'cursor_line', intval( $_POST['snippet_editor_cursor_line'] ), $redirect_uri );
+			$redirect_uri = add_query_arg( 'cursor_ch', intval( $_POST['snippet_editor_cursor_ch'] ), $redirect_uri );
 		}
 
 		wp_redirect( esc_url_raw( $redirect_uri ) );
@@ -348,15 +346,6 @@ class Code_Snippets_Edit_Menu extends Code_Snippets_Admin_Menu {
 		<input type="text" id="snippet_tags" name="snippet_tags" style="width: 100%;"
 		       placeholder="<?php esc_html_e( 'Enter a list of tags; separated by commas', 'code-snippets' ); ?>"
 		       value="<?php echo esc_attr( $snippet->tags_list ); ?>" />
-
-		<script type="text/javascript">
-			jQuery('#snippet_tags').tagit({
-				availableTags: <?php echo wp_json_encode( get_all_snippet_tags() ); ?>,
-				allowSpaces: true,
-				removeConfirmation: true,
-				showAutocompleteOnFocus: true,
-			});
-		</script>
 		<?php
 	}
 
@@ -510,32 +499,45 @@ class Code_Snippets_Edit_Menu extends Code_Snippets_Admin_Menu {
 	}
 
 	/**
-	 * Enqueue the Tag It library
+	 * Enqueue assets for the edit menu
 	 */
-	function enqueue_tagit() {
-		$tagit_version = '2.0';
-		$url = plugin_dir_url( CODE_SNIPPETS_FILE );
+	public function enqueue_assets() {
+		$plugin = code_snippets();
+		$rtl = is_rtl() ? '-rtl' : '';
 
-		/* Tag It UI */
-		wp_enqueue_script(
-			'code-snippets-tag-it',
-			$url . 'js/min/tag-it.js',
-			array(
-				'jquery-ui-core',
-				'jquery-ui-widget',
-				'jquery-ui-position',
-				'jquery-ui-autocomplete',
-				'jquery-effects-blind',
-				'jquery-effects-highlight',
-			),
-			$tagit_version
-		);
+		code_snippets_enqueue_editor();
 
 		wp_enqueue_style(
-			'code-snippets-tag-it',
-			$url . 'css/min/tagit.css',
-			false, $tagit_version
+			'code-snippets-edit',
+			plugins_url( "css/min/edit{$rtl}.css", $plugin->file ),
+			array(), $plugin->version
 		);
+
+		$tags_enabled = code_snippets_get_setting( 'general', 'enable_tags' );
+
+		/* the tag-it library has a number of jQuery dependencies */
+		$tagit_deps = array(
+			'jquery', 'jquery-ui-core',
+			'jquery-ui-widget', 'jquery-ui-position', 'jquery-ui-autocomplete',
+			'jquery-effects-blind', 'jquery-effects-highlight',
+		);
+
+		wp_enqueue_script(
+			'code-snippets-edit-menu',
+			plugins_url( 'js/min/edit.js', $plugin->file ),
+			$tags_enabled ? $tagit_deps : array(),
+			$plugin->version, true
+		);
+
+		$atts = code_snippets_get_editor_atts( array(), true );
+		$inline_script = 'var code_snippets_editor_atts = ' . $atts . ';';
+
+		if ( $tags_enabled ) {
+			$snippet_tags = wp_json_encode( get_all_snippet_tags() );
+			$inline_script .= "\n" . 'var code_snippets_all_tags = ' . $snippet_tags . ';';
+		}
+
+		wp_add_inline_script( 'code-snippets-edit-menu', $inline_script, 'before' );
 	}
 
 	/**
@@ -549,7 +551,7 @@ class Code_Snippets_Edit_Menu extends Code_Snippets_Admin_Menu {
 			return;
 		}
 
-		if ( ! isset( $_GET['page'] ) || code_snippets()->get_menu_slug( 'edit' ) !== $_GET['page'] && code_snippets()->get_menu_slug( 'settings' ) ) {
+		if ( ! isset( $_GET['page'] ) || code_snippets()->get_menu_slug( 'edit' ) !== $_GET['page'] && code_snippets()->get_menu_slug( 'settings' ) !== $_GET['page'] ) {
 			return;
 		}
 

@@ -211,15 +211,16 @@ function deactivate_snippet( $id, $multisite = null ) {
 
 	if ( $table === $db->table ) {
 
-		update_site_option(
-			'recently_activated_snippets',
-			$recently_active + (array) get_site_option( 'recently_activated_snippets' )
-		);
-	} elseif ( $table === $db->ms_table ) {
-
 		update_option(
 			'recently_activated_snippets',
-			$recently_active + (array) get_option( 'recently_activated_snippets' )
+			$recently_active + (array) get_option( 'recently_activated_snippets', array() )
+		);
+
+	} elseif ( $table === $db->ms_table ) {
+
+		update_site_option(
+			'recently_activated_snippets',
+			$recently_active + (array) get_site_option( 'recently_activated_snippets', array() )
 		);
 	}
 
@@ -372,7 +373,8 @@ function execute_snippet( $code, $id = 0, $catch_output = true ) {
  */
 function execute_active_snippets() {
 
-	if ( ! apply_filters( 'code_snippets/execute_snippets', true ) ) {
+	/* Bail early if safe mode is active */
+	if ( defined( 'CODE_SNIPPETS_SAFE_MODE' ) && CODE_SNIPPETS_SAFE_MODE || ! apply_filters( 'code_snippets/execute_snippets', true ) ) {
 		return false;
 	}
 

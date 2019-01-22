@@ -41,7 +41,7 @@ class Code_Snippets_Contextual_Help {
 			'<p><a href="https://wordpress.org/plugins/code-snippets">' . __( 'About Plugin', 'code-snippets' ) . '</a></p>' .
 			'<p><a href="https://wordpress.org/plugins/code-snippets/faq">' . __( 'FAQ', 'code-snippets' ) . '</a></p>' .
 			'<p><a href="https://wordpress.org/support/plugin/code-snippets">' . __( 'Support Forums', 'code-snippets' ) . '</a></p>' .
-			'<p><a href="https://bungeshea.com/plugins/code-snippets/">' . __( 'Plugin Website', 'code-snippets' ) . '</a></p>'
+			'<p><a href="https://sheabunge.com/plugins/code-snippets/">' . __( 'Plugin Website', 'code-snippets' ) . '</a></p>'
 		);
 	}
 
@@ -139,7 +139,7 @@ class Code_Snippets_Contextual_Help {
 		$this->screen->add_help_tab( array(
 			'id'      => 'export',
 			'title'   => __( 'Exporting', 'code-snippets' ),
-			/* translators: %s: URL to Import Snippets admin menu */
+			/* translators: %s: URL to Manage Snippets admin menu */
 			'content' => '<p>' . sprintf( __( 'You can save your snippets to a Code Snippets (.xml) export file using the <a href="%s">Manage Snippets</a> page.', 'code-snippets' ), $manage_url ) . '</p>',
 		) );
 	}
