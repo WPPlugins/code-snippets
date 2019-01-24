@@ -145,7 +145,7 @@ class Code_Snippets_Upgrade {
 			array(
 				'name' => __( 'Example HTML shortcode', 'code-snippets' ),
 				'code' => sprintf(
-					"\nadd_shortcode( 'shortcode_name', function () { ?>\n\n\t<p>%s</p>\n\n<?php } );",
+					"\nadd_shortcode( 'shortcode_name', function () { \n\n\treturn '<p>%s</p>';\n\n<?php } );",
 					strip_tags( __( 'write your HTML shortcode content here', 'code-snippets' ) )
 				),
 				'desc' => __( 'This is an example snippet for demonstrating how to add an HTML shortcode.', 'code-snippets' ),
@@ -172,6 +172,14 @@ class Code_Snippets_Upgrade {
 				'desc'  => __( 'This is an example snippet for demonstrating how to add custom JavaScript code to your website.', 'code-snippets' ),
 				'tags'  => array( 'javascript' ),
 				'scope' => 'front-end',
+			),
+
+			array(
+				'name'  => __( 'Order snippets by name', 'code-snippets' ),
+				'code'  => "\nadd_filter( 'code_snippets/list_table/default_orderby', function () {\n\treturn 'name';\n} );\n",
+				'desc'  => __( 'Order snippets by name by default in the snippets table.', 'code-snippets' ),
+				'tags'  => array( 'code-snippets-plugin' ),
+				'scope' => 'admin',
 			),
 		);
 

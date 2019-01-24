@@ -18,10 +18,12 @@ $snippet = get_snippet( $edit_id );
 
 $classes = array();
 
-if ( $edit_id ) {
-	$classes[] = ( $snippet->active ? '' : 'in' ) . 'active-snippet';
-} else {
+if ( ! $edit_id ) {
 	$classes[] = 'new-snippet';
+} elseif ( 'single-use' === $snippet->scope ) {
+	$classes[] = 'single-use-snippet';
+} else {
+	$classes[] = ( $snippet->active ? '' : 'in' ) . 'active-snippet';
 }
 
 ?>
@@ -37,6 +39,8 @@ if ( $edit_id ) {
 		} else {
 			esc_html_e( 'Add New Snippet', 'code-snippets' );
 		}
+
+		$admin = code_snippets()->admin;
 
 		if ( code_snippets()->admin->is_compact_menu() ) {
 
@@ -85,9 +89,64 @@ if ( $edit_id ) {
 			</label>
 		</h2>
 
-		<textarea id="snippet_code" name="snippet_code" rows="200" spellcheck="false" style="font-family: monospace; width: 100%;"><?php
-			echo esc_textarea( $snippet->code );
-			?></textarea>
+		<div class="snippet-editor">
+			<textarea id="snippet_code" name="snippet_code" rows="200" spellcheck="false" style="font-family: monospace; width: 100%;"><?php
+				echo esc_textarea( $snippet->code );
+				?></textarea>
+
+			<div class="snippet-editor-help">
+
+				<div class="editor-help-tooltip cm-s-<?php
+				echo esc_attr( code_snippets_get_setting( 'editor', 'theme' ) ); ?>"><?php
+					echo esc_html_x( '?', 'help tooltip', 'code-snippets' ); ?></div>
+
+				<?php
+
+				$keys = array(
+					'Cmd' => esc_html_x( 'Cmd', 'keyboard key', 'code-snippets' ),
+					'Ctrl' => esc_html_x( 'Ctrl', 'keyboard key', 'code-snippets' ),
+					'Shift' => esc_html_x( 'Shift', 'keyboard key', 'code-snippets' ),
+					'Option' => esc_html_x( 'Option', 'keyboard key', 'code-snippets' ),
+					'Alt' => esc_html_x( 'Alt', 'keyboard key', 'code-snippets' ),
+					'F' => esc_html_x( 'F', 'keyboard key', 'code-snippets' ),
+					'G' => esc_html_x( 'G', 'keyboard key', 'code-snippets' ),
+					'R' => esc_html_x( 'R', 'keyboard key', 'code-snippets' ),
+				);
+				?>
+
+				<div class="editor-help-text">
+					<table>
+						<tr>
+							<td><?php esc_html_e( 'Begin searching', 'code-snippets' ); ?></td>
+							<td><kbd class="pc-key"><?php echo $keys['Ctrl']; ?></kbd><kbd class="mac-key"><?php
+									echo $keys['Cmd']; ?></kbd>&hyphen;<kbd><?php echo $keys['F']; ?></kbd></td>
+						</tr>
+						<tr>
+							<td><?php esc_html_e( 'Find next', 'code-snippets' ); ?></td>
+							<td><kbd class="pc-key"><?php echo $keys['Ctrl']; ?></kbd><kbd class="mac-key"><?php echo $keys['Cmd']; ?></kbd>&hyphen;<kbd><?php echo $keys['G']; ?></kbd></td>
+						</tr>
+						<tr>
+							<td><?php esc_html_e( 'Find previous', 'code-snippets' ); ?></td>
+							<td><kbd><?php echo $keys['Shift']; ?></kbd>-<kbd class="pc-key"><?php echo $keys['Ctrl']; ?></kbd><kbd class="mac-key"><?php echo $keys['Cmd']; ?></kbd>&hyphen;<kbd><?php echo $keys['G']; ?></kbd></td>
+						</tr>
+						<tr>
+							<td><?php esc_html_e( 'Replace', 'code-snippets' ); ?></td>
+							<td><kbd><?php echo $keys['Shift']; ?></kbd>&hyphen;<kbd class="pc-key"><?php echo $keys['Ctrl']; ?></kbd><kbd class="mac-key"><?php echo $keys['Cmd']; ?></kbd>&hyphen;<kbd><?php echo $keys['F']; ?></kbd></td>
+						</tr>
+						<tr>
+							<td><?php esc_html_e( 'Replace all', 'code-snippets' ); ?></td>
+							<td>
+								<kbd><?php echo $keys['Shift']; ?></kbd>&hyphen;<kbd class="pc-key"><?php echo $keys['Ctrl']; ?></kbd><kbd class="mac-key"><?php echo $keys['Cmd']; ?></kbd><span class="mac-key">&hyphen;</span><kbd class="mac-key"><?php echo $keys['Option']; ?></kbd>&hyphen;<kbd><?php echo $keys['R']; ?></kbd>
+							</td>
+						</tr>
+						<tr>
+							<td><?php esc_html_e( 'Persistent search', 'code-snippets' ); ?></td>
+							<td><kbd><?php echo $keys['Alt']; ?></kbd>&hyphen;<kbd><?php echo $keys['F']; ?></kbd></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
 
 		<?php
 		/* Allow plugins to add fields and content to this page */
@@ -103,15 +162,15 @@ if ( $edit_id ) {
 
 			/* Make the 'Save and Activate' button the default if the setting is enabled */
 
-			if ( 'single-use' === $snippet->scope ) {
+			if ( $snippet->shared_network && is_network_admin() ) {
+
+				submit_button( null, 'primary', 'save_snippet', false );
+
+			} elseif ( 'single-use' === $snippet->scope ) {
 
 				submit_button( null, 'primary', 'save_snippet', false );
 
 				submit_button( __( 'Save Changes and Execute Once', 'code-snippets' ), 'secondary', 'save_snippet_execute', false );
-
-			} elseif ( $snippet->shared_network && is_network_admin() ) {
-
-				submit_button( null, 'primary', 'save_snippet', false );
 
 			} elseif ( ! $snippet->active && code_snippets_get_setting( 'general', 'activate_by_default' ) ) {
 
