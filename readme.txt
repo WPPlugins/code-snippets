@@ -3,9 +3,9 @@ Contributors: bungeshea
 Donate link: https://sheabunge.com/donate
 Tags: code-snippets, snippets, code, php, network, multisite
 Requires at least: 3.6
-Tested up to: 5.2.2
+Tested up to: 5.3.2
 Requires PHP: 5.2
-Stable tag: 2.13.2
+Stable tag: 2.13.3
 License: MIT
 License URI: license.txt
 
@@ -13,7 +13,7 @@ An easy, clean and simple way to run code snippets on your site.
 
 == Description ==
 
-Code Snippets is an easy, clean and simple way to run PHP code snippets on your site. It removes the need to add custom snippets to your theme theme's `functions.php` file.
+Code Snippets is an easy, clean and simple way to run PHP code snippets on your site. It removes the need to add custom snippets to your theme's `functions.php` file.
 
 A snippet is a small chunk of PHP code that you can use to extend the functionality of a WordPress-powered website; essentially a mini-plugin with less load on your site.
 Most snippet-hosting sites tell you to add snippet code to your active theme's `functions.php` file, which can get rather long and messy after a while.
@@ -121,6 +121,18 @@ That's fantastic! Fork the [repository on GitHub](http://github.com/sheabunge/co
 4. Importing snippets from an export file
 
 == Changelog ==
+
+= 2.13.3 (13 Mar 2019) =
+* Added: Hover effect to activation switches.
+* Added: Additional save buttons above snippet editor.
+* Added: List save keyboard shortcuts to the help tooltip.
+* Added: Change "no items found" message when search filters match nothing.
+* Fixed: Calling deprecated code in database upgrade process.
+* Fixed: Include snippet priority in export files.
+* Fixed: Use Unix newlines in code export file.
+* Updated CodeMirror to version 5.44.0.
+* Fixed: Correctly register snippet tables with WordPress to prevent database repair errors [[#](https://wordpress.org/support/topic/database-corrupted-4/)]
+* Fixed: CodeMirror indentation settings being applied incorrectly
 
 = 2.13.2 (25 Jan 2019) =
 * Removed potentially problematic cursor position saving feature

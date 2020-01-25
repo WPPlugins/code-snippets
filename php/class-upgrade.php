@@ -12,12 +12,20 @@ class Code_Snippets_Upgrade {
 	private $db;
 
 	/**
+	 * The current plugin version number
+	 * @var string
+	 */
+	private $current_version;
+
+	/**
 	 * Class constructor
 	 *
-	 * @param Code_Snippets_DB $db Instance of database class
+	 * @param string           $version Current plugin version
+	 * @param Code_Snippets_DB $db      Instance of database class
 	 */
-	public function __construct( Code_Snippets_DB $db ) {
+	public function __construct( $version, Code_Snippets_DB $db ) {
 		$this->db = $db;
+		$this->current_version = $version;
 	}
 
 	/**
@@ -41,18 +49,14 @@ class Code_Snippets_Upgrade {
 		$prev_version = get_option( 'code_snippets_version' );
 
 		/* Do nothing if the plugin has not been updated or installed */
-		if ( ! version_compare( $prev_version, CODE_SNIPPETS_VERSION, '<' ) ) {
+		if ( ! version_compare( $prev_version, $this->current_version, '<' ) ) {
 			return;
 		}
 
 		$this->db->create_table( $table_name );
 
-		if ( false !== $prev_version ) {
-			$this->db->create_missing_columns( $table_name );
-		}
-
 		/* Update the plugin version stored in the database */
-		update_option( 'code_snippets_version', CODE_SNIPPETS_VERSION );
+		update_option( 'code_snippets_version', $this->current_version );
 
 		/* Update the scope column of the database */
 		if ( version_compare( $prev_version, '2.10.0', '<' ) ) {
@@ -78,20 +82,15 @@ class Code_Snippets_Upgrade {
 		$prev_version = get_site_option( 'code_snippets_version' );
 
 		/* Do nothing if the plugin has not been updated or installed */
-		if ( ! version_compare( $prev_version, CODE_SNIPPETS_VERSION, '<' ) ) {
+		if ( ! version_compare( $prev_version, $this->current_version, '<' ) ) {
 			return;
 		}
 
 		/* Always attempt to create or upgrade the database tables */
 		$this->db->create_table( $table_name );
 
-		/* If the plugin has been upgraded, also attempt to create the new columns */
-		if ( false !== $prev_version ) {
-			$this->db->create_missing_columns( $table_name );
-		}
-
 		/* Update the plugin version stored in the database */
-		update_site_option( 'code_snippets_version', CODE_SNIPPETS_VERSION );
+		update_site_option( 'code_snippets_version', $this->current_version );
 
 		/* Update the scope column of the database */
 		if ( version_compare( $prev_version, '2.10.0', '<' ) ) {
@@ -145,7 +144,7 @@ class Code_Snippets_Upgrade {
 			array(
 				'name' => __( 'Example HTML shortcode', 'code-snippets' ),
 				'code' => sprintf(
-					"\nadd_shortcode( 'shortcode_name', function () { \n\n\treturn '<p>%s</p>';\n\n<?php } );",
+					"\nadd_shortcode( 'shortcode_name', function () {\n\n\t\$out = '<p>%s</p>';\n\n\treturn \$out;\n} );",
 					strip_tags( __( 'write your HTML shortcode content here', 'code-snippets' ) )
 				),
 				'desc' => __( 'This is an example snippet for demonstrating how to add an HTML shortcode.', 'code-snippets' ),

@@ -7,14 +7,34 @@
  */
 class Code_Snippets_DB {
 
+	/**
+	 * Unprefixed site-wide table name
+	 */
+	const TABLE_NAME = 'snippets';
+
+	/**
+	 * Unprefixed network-wide table name
+	 */
+	const MS_TABLE_NAME = 'ms_snippets';
+
+	/**
+	 * Side-wide table name
+	 *
+	 * @var string
+	 */
 	public $table;
 
+	/**
+	 * Network-wide table name
+	 *
+	 * @var string
+	 */
 	public $ms_table;
 
 	/**
 	 * Class constructor
 	 */
-	function __construct() {
+	public function __construct() {
 		$this->set_table_vars();
 	}
 
@@ -27,12 +47,15 @@ class Code_Snippets_DB {
 	function set_table_vars() {
 		global $wpdb;
 
-		$this->table = $wpdb->prefix . 'snippets';
-		$this->ms_table = $wpdb->base_prefix . 'ms_snippets';
+		$this->table = $wpdb->prefix . self::TABLE_NAME;
+		$this->ms_table = $wpdb->base_prefix . self::MS_TABLE_NAME;
 
 		/* Register the snippet table names with WordPress */
-		$wpdb->tables[] = $wpdb->snippets = $this->table;
-		$wpdb->ms_global_tables[] = $wpdb->ms_snippets = $this->ms_table;
+		$wpdb->snippets = $this->table;
+		$wpdb->ms_snippets = $this->ms_table;
+
+		$wpdb->tables[] = self::TABLE_NAME;
+		$wpdb->ms_global_tables[] = self::MS_TABLE_NAME;
 	}
 
 	/**
@@ -102,7 +125,10 @@ class Code_Snippets_DB {
 	 * Create the snippet tables, or upgrade them if they already exist
 	 */
 	public function create_or_upgrade_tables() {
-		$this->create_table( $this->ms_table );
+		if ( is_multisite() ) {
+			$this->create_table( $this->ms_table );
+		}
+
 		$this->create_table( $this->table );
 	}
 
@@ -158,25 +184,5 @@ class Code_Snippets_DB {
 		}
 
 		return $success;
-	}
-
-	/**
-	 * Occasionally the dbDelta process seems to fail to create new columns on some sites,
-	 * so attempt to create columns which appear to be missing
-	 *
-	 * @param string $table_name
-	 */
-	public function create_missing_columns( $table_name ) {
-		global $wpdb;
-
-		$columns = array(
-			'priority' => 'SMALLINT NOT NULL DEFAULT 10',
-		);
-
-		foreach ( $columns as $column => $creation_sql ) {
-			if ( $wpdb->get_var( "SHOW COLUMNS FROM {$table_name} LIKE '{$column}';" ) !== $column ) {
-				$wpdb->query( "ALTER TABLE {$table_name} ADD {$column} {$creation_sql};" );
-			}
-		}
 	}
 }
