@@ -1,23 +1,23 @@
 === Code Snippets ===
 Contributors: bungeshea, ver3
 Donate link: https://sheabunge.com/donate
-Tags: code-snippets, snippets, code, php, network, multisite
+Tags: snippets, functions, code, php, multisite
 License: MIT
 License URI: license.txt
-Stable tag: 2.14.1
-Tested up to: 5.8
+Stable tag: 2.14.2
+Tested up to: 5.8.1
 
 An easy, clean and simple way to run code snippets on your site.
 
 == Description ==
 
-Code Snippets is an easy, clean and simple way to run PHP code snippets on your site. It removes the need to add custom snippets to your theme's `functions.php` file.
+Code Snippets is an easy, clean and simple way to run code snippets on your site. It removes the need to add custom snippets to your theme's `functions.php` file.
 
 A snippet is a small chunk of PHP code that you can use to extend the functionality of a WordPress-powered website; essentially a mini-plugin with less load on your site.
 Most snippet-hosting sites tell you to add snippet code to your active theme's `functions.php` file, which can get rather long and messy after a while.
 Code Snippets changes that by providing a GUI interface for adding snippets and **actually running them on your site** just as if they were in your theme's `functions.php` file.
 
-Code Snippets provides graphical interface, similar to the Plugins menu, for managing snippets. Snippets can can be activated and deactivated, just like plugins. The snippet editor includes fields for a name, a visual editor-enabled description, tags to allow you to categorize snippets, and a full-featured code editor. Snippets can be exported for transfer to another side, either in JSON for later importing by the Code Snippets plugin, or in PHP for creating your own plugin or theme.
+Code Snippets provides graphical interface, similar to the Plugins menu, for managing snippets. Snippets can be activated and deactivated, just like plugins. The snippet editor includes fields for a name, a visual editor-enabled description, tags to allow you to categorize snippets, and a full-featured code editor. Snippets can be exported for transfer to another site, either in JSON for later importing by the Code Snippets plugin, or in PHP for creating your own plugin or theme.
 
 If you have any feedback, issues, or suggestions for improvements please leave a topic in the [Support Forum](https://wordpress.org/support/plugin/code-snippets), or [join the community on Facebook](https://facebook.com/groups/codesnippetsplugin).
 
@@ -121,6 +121,17 @@ The best way to do this is to fork the [repository on GitHub](https://github.com
 4. Importing snippets from an export file
 
 == Changelog ==
+
+= 2.14.2 (9 Sep 2021) =
+* Fixed: Prevent network snippets table from being created on single-site installs.
+* Added translations:
+    - Spanish by [Ibidem Group](https://www.ibidemgroup.com)
+    - Urdu by [Samuel Badree](https://mobilemall.pk/)
+    - Greek by [Toni Bishop from Jrop](https://www.jrop.com/)
+* Added: Support for `:class` syntax to the code validator.
+* Added: PHP8 support to the code linter.
+* Added: Color picker feature to the code editor.
+* Added: Failsafe to prevent multiple versions of Code Snippets from running simultaneously.
 
 = 2.14.1 (10 Mar 2021) =
 * Added: Czech translation by [Lukáš Tesař](https://github.com/atomicf4ll).
@@ -241,6 +252,9 @@ The best way to do this is to fork the [repository on GitHub](https://github.com
 
 == Upgrade Notice ==
 
+= 2.14.2 =
+New color picker and code validator improvements.
+
 = 2.14.0 =
 Security update, last modified dates, and other improvements
 
@@ -252,104 +266,3 @@ Snippet priorities and other small features
 
 = 2.10.0 =
 Improvements for multisite and new single-use snippet scope
-
-= 2.9.5 =
-Fixed issue with saving snippets on multisite
-
-= 2.8.5 =
-Prevents snippets from displaying twice in snippets table on multisite
-
-= 2.8.4 =
-Fixes error with previous version on non-multisite
-
-= 2.8.3 =
-Fixes potential security exploit; please update immediately
-
-= 2.8.2 =
-Fixed fatal error preventing activated snippets from saving
-
-= 2.8.0 =
-Interface tweaks
-
-= 2.7.2 =
-Update to German translation by Mario Siegmann
-
-= 2.7.0 =
-Fix translation loading and description importing
-
-= 2.5.1 =
-Prevent Don't Panic message from being triggered accidentally
-
-= 2.5.0 =
-Now detects errors in snippet code when saving
-
-= 2.4.1 =
-Fixed CodeMirror themes not being detected on settings page
-
-= 2.4.0 =
-New snippet sharing feature for multisite networks; new Snippet class
-
-= 2.3.0 =
-Numerous fixes and Russian translation update. Props to @signo and @achumakov.
-
-= 2.2.3 =
-Fixed error when exporting; snippet scopes can now be imported
-
-= 2.2.2 =
-Fix error with PHP 5.2 added statuses for scopes to manage snippets table
-
-= 2.2.1 =
-New snippet scope feature; fixed bug with translations not loading; minified all css and js
-
-= 2.1.0 =
-Minor improvements to settings component; added description editor settings; minor security fixes
-
-= 2.0.2 =
-Fix snippets not saving
-
-= 2.0 =
-Improved import/export; new settings page; improved core code; more translations
-
-= 1.9.1.1 =
-Add capability check to snippets importer
-
-= 1.9.1 =
-UI improvements for WordPress 3.8
-
-= 1.8.1 =
-Minimize CSS and JS; updated CodeMirror; fixed export files
-
-= 1.8 =
-Setting a snippet name and code are now optional; better table creation method; changes to API; bug fixes
-
-= 1.7.1.2 =
-Fixes the admin menu icon not loading
-
-= 1.7.1.1 =
-Fixes a minor bug with custom capabilities and admin menus
-
-= 1.7.1 =
-Added German translation thanks to David Decker; bug fixes and improvements
-
-= 1.7 =
-Many improvements and optimization. Download "Code Snippets Tags" plugin to add tags to snippets
-
-= 1.6 =
-Improvements and optimization with WordPress 3.5
-
-= 1.5 =
-Improvements on the 'Manage Snippets' page and localization
-
-= 1.4 =
-Better code highlighting and improved multisite support
-
-= 1.3 =
-Added import/export feature
-
-= 1.2 =
-Minor improvements |
-Added code highlighting |
-Plugin data will now be cleaned up when you delete the plugin.
-
-= 1.1 =
-Minor bug fixes and improvements on the the 'Edit Snippet' page
