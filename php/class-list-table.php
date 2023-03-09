@@ -1055,8 +1055,8 @@ class List_Table extends WP_List_Table {
 	/**
 	 * Determine the sort ordering for two pieces of data.
 	 *
-	 * @param string|integer $a_data First piece of data.
-	 * @param string|integer $b_data Second piece of data.
+	 * @param string $a_data First piece of data.
+	 * @param string $b_data Second piece of data.
 	 *
 	 * @return int Returns -1 if $a_data is less than $b_data; 0 if they are equal; 1 otherwise
 	 * @ignore
@@ -1121,7 +1121,7 @@ class List_Table extends WP_List_Table {
 	 * @return int The sort order.
 	 * @ignore
 	 */
-	private function usort_reorder_callback( Snippet $a, Snippet $b ) {
+	private function usort_reorder_callback( $a, $b ) {
 		$orderby = $this->order_by;
 		$result = $this->get_sort_direction( $a->$orderby, $b->$orderby );
 
@@ -1141,7 +1141,7 @@ class List_Table extends WP_List_Table {
 	 * @return bool The result of the filter
 	 * @ignore
 	 */
-	private function search_callback( Snippet $snippet ): bool {
+	private function search_callback( $snippet ) {
 		global $s;
 
 		$fields = array( 'name', 'desc', 'code', 'tags_list' );
@@ -1162,7 +1162,7 @@ class List_Table extends WP_List_Table {
 	 * @return bool The result of the filter
 	 * @ignore
 	 */
-	private function search_by_line_callback( Snippet $snippet ): bool {
+	private function search_by_line_callback( $snippet ) {
 		global $s;
 		static $line_num;
 
@@ -1193,7 +1193,7 @@ class List_Table extends WP_List_Table {
 	 * @return bool The result of the filter.
 	 * @ignore
 	 */
-	private function tags_filter_callback( Snippet $snippet ): bool {
+	private function tags_filter_callback( $snippet ) {
 		$tags = isset( $_GET['tag'] ) ?
 			explode( ',', sanitize_text_field( wp_unslash( $_GET['tag'] ) ) ) :
 			array();
