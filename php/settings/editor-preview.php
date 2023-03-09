@@ -21,12 +21,12 @@ function enqueue_editor_preview_assets() {
 	enqueue_code_editor( 'php' );
 
 	// Enqueue all editor themes.
-	$themes = get_editor_themes( false );
+	$themes = get_editor_themes();
 
 	foreach ( $themes as $theme ) {
 		wp_enqueue_style(
 			'code-snippets-editor-theme-' . $theme,
-			plugins_url( "css/min/editor-themes/$theme.css", $plugin->file ),
+			plugins_url( "dist/editor-themes/$theme.css", $plugin->file ),
 			[ 'code-editor' ],
 			$plugin->version
 		);
@@ -35,7 +35,7 @@ function enqueue_editor_preview_assets() {
 	// Enqueue the menu scripts.
 	wp_enqueue_script(
 		'code-snippets-settings-menu',
-		plugins_url( 'js/min/settings.js', $plugin->file ),
+		plugins_url( 'dist/settings.js', $plugin->file ),
 		[ 'code-snippets-code-editor' ],
 		$plugin->version,
 		true
@@ -69,7 +69,9 @@ function enqueue_editor_preview_assets() {
  * @return array List of editor themes.
  */
 function get_editor_theme_list() {
-	$themes = [];
+	$themes = [
+		'default' => __( 'Default', 'code-snippets' ),
+	];
 
 	foreach ( get_editor_themes() as $theme ) {
 
