@@ -4,7 +4,7 @@ Donate link: https://codesnippets.pro
 Tags: snippets, functions, multisite, code, php, html, css, javascript
 License: MIT
 License URI: license.txt
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 Tested up to: 6.0
 
 An easy, clean and simple way to run code snippets on your site.
@@ -16,6 +16,10 @@ Code Snippets is an easy, clean and simple way to run code snippets on your site
 A snippet is a small chunk of PHP code that you can use to extend the functionality of a WordPress-powered website; essentially a mini-plugin with less load on your site.
 Most snippet-hosting sites tell you to add snippet code to your active theme's `functions.php` file, which can get rather long and messy after a while.
 Code Snippets changes that by providing a GUI interface for adding snippets and **actually running them on your site** just as if they were in your theme's `functions.php` file.
+
+**Watch this video for a quick overview by Imran Siddiq:**
+
+https://youtu.be/EMjIWjcYONk
 
 Code Snippets provides graphical interface, similar to the Plugins menu, for managing snippets. Snippets can be activated and deactivated, just like plugins. The snippet editor includes fields for a name, a visual editor-enabled description, tags to allow you to categorize snippets, and a full-featured code editor. Snippets can be exported for transfer to another site, either in JSON for later importing by the Code Snippets plugin, or in PHP for creating your own plugin or theme.
 
@@ -115,6 +119,11 @@ The best way to do this is to fork the [repository on GitHub](https://github.com
 4. Importing snippets from an export file
 
 == Changelog ==
+
+= 3.1.1 (13 Jun 2022) =
+* Fixed: Download snippets feature not including snippet content.
+* Fixed: Alignment of 'opens externally' dashicon.
+* Improved: Added additional parameters to `code_snippets/export/filename` filter.
 
 = 3.1.0 (17 May 2022) =
 * Fixed: Caching inconsistencies preventing snippets and settings from refreshing on sites with persistent object caching.
@@ -289,6 +298,9 @@ __New in Pro__
 **[The full changelog is available on GitHub](https://github.com/sheabunge/code-snippets/blob/master/CHANGELOG.md)**
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Fixed download snippets feature.
 
 = 3.1.0 =
 Comprehensive persistent object caching support.
