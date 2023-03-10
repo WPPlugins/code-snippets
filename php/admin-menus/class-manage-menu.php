@@ -2,8 +2,6 @@
 
 namespace Code_Snippets;
 
-use Snippets_List_Table;
-
 /**
  * This class handles the manage snippets menu
  *
@@ -15,7 +13,7 @@ class Manage_Menu extends Admin_Menu {
 	/**
 	 * Holds the list table class
 	 *
-	 * @var Snippets_List_Table
+	 * @var List_Table
 	 */
 	public $list_table;
 
@@ -62,7 +60,7 @@ class Manage_Menu extends Admin_Menu {
 			code_snippets()->get_menu_slug(),
 			array( $this, 'render' ),
 			"data:image/svg+xml;base64,$encoded_icon",
-			is_network_admin() ? 21 : 67
+			apply_filters( 'code_snippets/admin/menu_position', is_network_admin() ? 21 : 67 )
 		);
 
 		// Register the sub-menu.
@@ -88,12 +86,8 @@ class Manage_Menu extends Admin_Menu {
 			'snippets-settings'    => 'settings',
 		);
 
-		if ( isset( $classmap[ $sub ], code_snippets()->admin->menus[ $classmap[ $sub ] ] ) ) {
-			/* @var Admin_Menu $class */
-			$class = code_snippets()->admin->menus[ $classmap[ $sub ] ];
-		} else {
-			$class = $this;
-		}
+		$menus = code_snippets()->admin->menus;
+		$class = isset( $classmap[ $sub ], $menus[ $classmap[ $sub ] ] ) ? $menus[ $classmap[ $sub ] ] : $this;
 
 		/* Add a submenu to the Tools menu */
 		$hook = add_submenu_page(
@@ -120,7 +114,7 @@ class Manage_Menu extends Admin_Menu {
 		$contextual_help->load();
 
 		/* Initialize the list table class */
-		$this->list_table = new Snippets_List_Table();
+		$this->list_table = new List_Table();
 		$this->list_table->prepare_items();
 	}
 

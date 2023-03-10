@@ -17,7 +17,7 @@ return array(
     'Code_Snippets\\Frontend' => $baseDir . '/php/front-end/class-frontend.php',
     'Code_Snippets\\Import' => $baseDir . '/php/export/class-import.php',
     'Code_Snippets\\Import_Menu' => $baseDir . '/php/admin-menus/class-import-menu.php',
-    'Snippets_List_Table' => $baseDir . '/php/class-list-table.php',
+    'Code_Snippets\\List_Table' => $baseDir . '/php/class-list-table.php',
     'Code_Snippets\\Manage_Menu' => $baseDir . '/php/admin-menus/class-manage-menu.php',
     'Code_Snippets\\Plugin' => $baseDir . '/php/class-plugin.php',
     'Code_Snippets\\REST_API' => $baseDir . '/php/class-rest-api.php',
